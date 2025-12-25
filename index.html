@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>♟️ شطرنج النخبة - Ultra Premium Edition</title>
+    
+    <!-- الخط العربي -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- التصميم الرئيسي -->
+    <link rel="stylesheet" href="css/main.css">
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+</head>
+<body>
+
+    <!-- ============================================
+         شاشة التحميل الأولى
+         ============================================ -->
+    <div id="splash-screen">
+        <div class="splash-content">
+            <div class="splash-logo">♟️</div>
+            <h1>شطرنج النخبة</h1>
+            <p>Ultra Premium Edition</p>
+            <div class="loader"></div>
+            <p style="color: #666; margin-top: 20px; font-size: 14px;">جاري التهيئة...</p>
+        </div>
+    </div>
+
+    <!-- ============================================
+         الحاوية الرئيسية
+         ============================================ -->
+    <div id="app">
+        
+        <!-- ============================================
+             شاشة تسجيل الدخول
+             ============================================ -->
+        <div id="login-screen" style="display: none;">
+            <div class="login-title">
+                <i class="fas fa-chess-king" style="margin-left: 10px;"></i>
+                دخول النخبة
+            </div>
+            
+            <!-- رسالة ترحيب -->
+            <div style="text-align: center; margin-bottom: 30px; color: #b8b8b8;">
+                <p>مرحباً بك في عالم الشطرنج الاحترافي</p>
+            </div>
+            
+            <!-- حقل البريد الإلكتروني -->
+            <div class="input-group">
+                <label class="input-label">
+                    <i class="fas fa-envelope" style="margin-left: 8px;"></i>
+                    البريد الإلكتروني
+                </label>
+                <div class="input-with-icon">
+                    <div class="input-icon">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <input 
+                        id="login-email" 
+                        type="email" 
+                        class="login-input" 
+                        placeholder="ادخل بريدك الإلكتروني"
+                        autocomplete="email"
+                    >
+                </div>
+            </div>
+            
+            <!-- حقل كلمة المرور -->
+            <div class="input-group">
+                <label class="input-label">
+                    <i class="fas fa-lock" style="margin-left: 8px;"></i>
+                    كلمة المرور
+                </label>
+                <div class="input-with-icon">
+                    <div class="input-icon">
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <input 
+                        id="login-password" 
+                        type="password" 
+                        class="login-input" 
+                        placeholder="ادخل كلمة المرور"
+                        autocomplete="current-password"
+                    >
+                    <div class="input-icon" style="left: auto; right: 20px; cursor: pointer;" onclick="togglePasswordVisibility()">
+                        <i class="fas fa-eye" id="password-toggle-icon"></i>
+                    </div>
+                </div>
+                <div class="input-hint">
+                    <small style="color: #666;">المسؤولية الوحيدة لإنشاء الحسابات هي الإدارة</small>
+                </div>
+            </div>
+            
+            <!-- زر الدخول -->
+            <button class="login-btn" onclick="loginUser()" id="login-button">
+                <i class="fas fa-sign-in-alt" style="margin-left: 10px;"></i>
+                <span id="login-text">دخول إلى النظام</span>
+            </button>
+            
+            <!-- رابط إعادة تعيين كلمة المرور -->
+            <div style="text-align: center; margin: 20px 0;">
+                <a href="#" onclick="showForgotPassword()" style="color: #9b4dff; text-decoration: none; font-size: 14px;">
+                    <i class="fas fa-question-circle" style="margin-left: 5px;"></i>
+                    نسيت كلمة المرور؟
+                </a>
+            </div>
+            
+            <!-- تذييل الصفحة -->
+            <div style="text-align: center; margin-top: 40px; color: #666; font-size: 12px;">
+                <p>© 2024 شطرنج النخبة. جميع الحقوق محفوظة.</p>
+                <p style="margin-top: 5px;">نسخة الإدارة فقط - Ultra Premium</p>
+            </div>
+        </div>
+
+        <!-- ============================================
+             الواجهة الرئيسية (تظهر بعد تسجيل الدخول)
+             ============================================ -->
+        <div id="main-ui" style="display: none;">
+            
+            <!-- الهيدر العلوي -->
+            <div class="header">
+                <div class="logo">
+                    <i class="fas fa-chess-board" style="font-size: 28px;"></i>
+                    <span>شطرنج النخبة</span>
+                </div>
+                
+                <div class="header-controls">
+                    <!-- معلومات المستخدم -->
+                    <div class="user-info" onclick="loadScreen('profile')" id="user-info-btn">
+                        <div class="user-avatar" id="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-details">
+                            <div class="user-name" id="user-name">جاري التحميل...</div>
+                            <div class="user-status" id="user-status">
+                                <span class="status-dot" id="status-dot"></span>
+                                <span id="status-text">...</span>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down" style="margin-right: 10px; color: #b8b8b8;"></i>
+                    </div>
+                    
+                    <!-- أزرار التحكم -->
+                    <div class="header-actions">
+                        <button class="icon-btn" onclick="toggleSound()" title="تشغيل/إيقاف الصوت">
+                            <i class="fas fa-volume-up" id="sound-icon"></i>
+                        </button>
+                        <button class="icon-btn" onclick="toggleTheme()" title="تغيير السمة">
+                            <i class="fas fa-palette"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ============================================
+                 المحتوى المتغير (الأهم - كان ناقصاً)
+                 ============================================ -->
+            <div id="screen-container">
+                <!-- هنا سيتم عرض الشاشات المختلفة عبر JavaScript -->
+                <div class="welcome-screen">
+                    <div class="welcome-content">
+                        <div class="welcome-loader">
+                            <div class="loader"></div>
+                        </div>
+                        <h2>جاري تحميل النظام...</h2>
+                        <p style="color: #b8b8b8; margin-top: 10px;">يرجى الانتظار قليلاً</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ============================================
+                 القائمة السفلية (Navigation Bar)
+                 ============================================ -->
+            <div class="bottom-nav">
+                <button class="nav-btn" data-screen="home" title="اللوبي الرئيسي">
+                    <i class="fas fa-home"></i>
+                    <span class="nav-label">اللوبي</span>
+                </button>
+                
+                <button class="nav-btn" data-screen="friends" title="نظام الأصدقاء">
+                    <i class="fas fa-users"></i>
+                    <span class="nav-label">الأصدقاء</span>
+                </button>
+                
+                <button class="nav-btn play-btn" id="play-btn" title="بدء مباراة جديدة">
+                    <i class="fas fa-play"></i>
+                    <span class="nav-label">لعب</span>
+                </button>
+                
+                <button class="nav-btn" data-screen="chat" title="نظام الدردشة">
+                    <i class="fas fa-comments"></i>
+                    <span class="nav-label">الدردشة</span>
+                </button>
+                
+                <button class="nav-btn" data-screen="profile" title="الملف الشخصي">
+                    <i class="fas fa-user-circle"></i>
+                    <span class="nav-label">الملف</span>
+                </button>
+            </div>
+            
+        </div> <!-- نهاية #main-ui -->
+        
+    </div> <!-- نهاية #app -->
+
+    <!-- ============================================
+         الملفات JavaScript
+         ============================================ -->
+    
+    <!-- النظام الأساسي -->
+    <script src="js/firebase.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/ui.js"></script>
+    
+    <!-- نظام اللعبة -->
+    <script src="js/game-mode.js"></script>
+    <script src="js/start-game.js"></script>
+    <script src="js/game-engine.js"></script>
+    
+    <!-- النظام الإضافي -->
+    <script src="js/theme-engine.js"></script>
+    <script src="js/sound.js"></script>
+    
+    <!-- ============================================
+         تهيئة النظام عند تحميل الصفحة
+         ============================================ -->
+    <script>
+        // متغيرات النظام
+        let currentUser = null;
+        let soundEnabled = true;
+        let currentTheme = 'dark-neon';
+        
+        // دالة تبديل رؤية كلمة المرور
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById('login-password');
+            const toggleIcon = document.getElementById('password-toggle-icon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.className = 'fas fa-eye-slash';
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.className = 'fas fa-eye';
+            }
+        }
+        
+        // دالة إعادة تعيين كلمة المرور
+        function showForgotPassword() {
+            const email = prompt('أدخل بريدك الإلكتروني لإعادة تعيين كلمة المرور:');
+            if (email) {
+                alert('تم إرسال رابط إعادة التعيين إلى بريدك الإلكتروني\n(هذه ميزة تجريبية)');
+            }
+        }
+        
+        // دالة تبديل الصوت
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            
+            if (soundEnabled) {
+                icon.className = 'fas fa-volume-up';
+                if (typeof playSound === 'function') {
+                    playSound('click');
+                }
+            } else {
+                icon.className = 'fas fa-volume-mute';
+            }
+            
+            // حفظ الإعداد
+            localStorage.setItem('soundEnabled', soundEnabled);
+        }
+        
+        // دالة تبديل السمة
+        function toggleTheme() {
+            const themes = ['dark-neon', 'red-dragon', 'blue-ice'];
+            const currentIndex = themes.indexOf(currentTheme);
+            const nextTheme = themes[(currentIndex + 1) % themes.length];
+            
+            if (typeof switchTheme === 'function') {
+                switchTheme(nextTheme);
+                currentTheme = nextTheme;
+            }
+        }
+        
+        // تهيئة النظام عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 بدء تحميل نظام شطرنج النخبة...');
+            
+            // إخفاء شاشة التحميل بعد 3 ثواني
+            setTimeout(() => {
+                const splash = document.getElementById('splash-screen');
+                if (splash) {
+                    splash.style.opacity = '0';
+                    setTimeout(() => {
+                        splash.style.display = 'none';
+                        
+                        // عرض شاشة الدخول
+                        const loginScreen = document.getElementById('login-screen');
+                        if (loginScreen) {
+                            loginScreen.style.display = 'block';
+                        }
+                    }, 500);
+                }
+            }, 3000);
+            
+            // تحميل إعدادات الصوت
+            const savedSound = localStorage.getItem('soundEnabled');
+            if (savedSound !== null) {
+                soundEnabled = savedSound === 'true';
+                const icon = document.getElementById('sound-icon');
+                if (icon) {
+                    icon.className = soundEnabled ? 'fas fa-volume-up' : 'fas fa-volume-mute';
+                }
+            }
+            
+            // تحميل السمة المحفوظة
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                currentTheme = savedTheme;
+            }
+            
+            // تهيئة Firebase بعد تحميل SDK
+            setTimeout(() => {
+                if (typeof initFirebase === 'function') {
+                    initFirebase();
+                }
+            }, 1000);
+        });
+        
+        // دالة مساعدة لعرض الرسائل
+        function showMessage(type, message) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `${type}-message`;
+            messageDiv.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                ${message}
+            `;
+            messageDiv.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? '#28a745' : '#dc3545'};
+                color: white;
+                padding: 15px 20px;
+                border-radius: 10px;
+                z-index: 9999;
+                animation: slideIn 0.3s ease;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                max-width: 400px;
+            `;
+            
+            document.body.appendChild(messageDiv);
+            
+            setTimeout(() => {
+                messageDiv.style.opacity = '0';
+                setTimeout(() => messageDiv.remove(), 300);
+            }, 3000);
+        }
+        
+        // إضافة أنيميشن CSS
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            
+            .welcome-screen {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                min-height: 500px;
+            }
+            
+            .welcome-content {
+                text-align: center;
+            }
+            
+            .welcome-loader {
+                margin-bottom: 20px;
+            }
+            
+            .status-dot {
+                display: inline-block;
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                margin-left: 5px;
+            }
+            
+            .status-dot.online {
+                background: #28a745;
+            }
+            
+            .status-dot.offline {
+                background: #6c757d;
+            }
+            
+            .status-dot.away {
+                background: #ffc107;
+            }
+            
+            .play-btn {
+                background: linear-gradient(135deg, #9b4dff, #7a2fff) !important;
+                transform: translateY(-10px);
+                box-shadow: 0 10px 20px rgba(155, 77, 255, 0.3);
+            }
+            
+            .play-btn:hover {
+                transform: translateY(-12px);
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+
+</body>
+</html>

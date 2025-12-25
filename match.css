@@ -1,0 +1,97 @@
+/* ============================================
+   Matchmaking Ultra Premium – Dark Neon Edition
+   ============================================ */
+
+:root {
+    --accent: #9b4dff;
+    --accent-glow: rgba(155, 77, 255, 0.85);
+    --bg-card: #111;
+    --radius: 18px;
+    --text-soft: #b8b8b8;
+    --shadow-neon: 0 0 30px var(--accent-glow);
+    --shadow-soft: 0 0 20px rgba(0, 0, 0, 0.6);
+}
+
+/* شاشة البحث عن خصم */
+#matchmaking-screen {
+    background: var(--bg-card);
+    padding: 24px;
+    border-radius: var(--radius);
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid #1a1a1a;
+    animation: fadeIn 0.4s ease;
+}
+
+/* عنوان */
+.match-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+/* دائرة التحميل */
+.match-loader {
+    width: 70px;
+    height: 70px;
+    border: 6px solid #222;
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    margin: 20px auto;
+    animation: spin 1s linear infinite, glow 1.5s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes glow {
+    0% { box-shadow: 0 0 0px var(--accent-glow); }
+    50% { box-shadow: 0 0 25px var(--accent-glow); }
+    100% { box-shadow: 0 0 0px var(--accent-glow); }
+}
+
+/* بطاقة الخصم */
+.opponent-card {
+    background: #1a1a1a;
+    padding: 18px;
+    border-radius: var(--radius);
+    margin-top: 20px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid #222;
+    animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.opponent-name {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.opponent-status {
+    font-size: 14px;
+    color: var(--text-soft);
+}
+
+/* زر الإلغاء */
+.cancel-match-btn {
+    margin-top: 20px;
+    padding: 12px 18px;
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 16px;
+    font-weight: 600;
+    box-shadow: 0 0 20px rgba(255, 77, 77, 0.5);
+    transition: 0.25s ease;
+}
+
+.cancel-match-btn:hover {
+    transform: scale(1.05);
+}

@@ -1,0 +1,96 @@
+/* ============================================
+   Profile Ultra Premium – Dark Neon Edition
+   ============================================ */
+
+:root {
+    --accent: #9b4dff;
+    --accent-glow: rgba(155, 77, 255, 0.85);
+    --bg-card: #111;
+    --radius: 18px;
+    --text-soft: #b8b8b8;
+    --shadow-neon: 0 0 30px var(--accent-glow);
+    --shadow-soft: 0 0 20px rgba(0, 0, 0, 0.6);
+}
+
+/* الحاوية */
+#profile-screen {
+    background: var(--bg-card);
+    padding: 24px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
+    border: 1px solid #1a1a1a;
+    animation: fadeIn 0.4s ease;
+}
+
+/* الصورة */
+.profile-avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: #1a1a1a;
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    color: var(--accent);
+    box-shadow: inset 0 0 18px var(--accent-glow);
+}
+
+/* الاسم */
+.profile-name {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+/* البريد */
+.profile-email {
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-soft);
+    margin-bottom: 20px;
+}
+
+/* بطاقة معلومات */
+.profile-card {
+    background: #1a1a1a;
+    padding: 16px;
+    border-radius: var(--radius);
+    margin-bottom: 14px;
+    border: 1px solid #222;
+    box-shadow: var(--shadow-soft);
+}
+
+/* عنوان البطاقة */
+.profile-card-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* نص البطاقة */
+.profile-card-text {
+    font-size: 14px;
+    color: var(--text-soft);
+}
+
+/* زر تسجيل الخروج */
+.logout-btn {
+    width: 100%;
+    padding: 14px;
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 16px;
+    font-weight: 600;
+    box-shadow: 0 0 20px rgba(255, 77, 77, 0.5);
+    transition: 0.25s ease;
+    margin-top: 20px;
+}
+
+.logout-btn:hover {
+    transform: scale(1.05);
+}

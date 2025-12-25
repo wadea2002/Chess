@@ -1,0 +1,83 @@
+/* ============================================
+   Chess Animations – Ultra Premium Neon Edition
+   ============================================ */
+
+:root {
+    --accent: #9b4dff;
+    --accent-glow: rgba(155, 77, 255, 0.85);
+}
+
+/* حركة القطعة عند النقل */
+.piece-move {
+    animation: pieceMove 0.25s ease-out;
+}
+
+@keyframes pieceMove {
+    0% { transform: scale(0.9); opacity: 0.6; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* حركة القطعة عند الأكل */
+.piece-capture {
+    animation: captureFlash 0.35s ease-out;
+}
+
+@keyframes captureFlash {
+    0% { transform: scale(1.2); filter: brightness(2); }
+    100% { transform: scale(1); filter: brightness(1); }
+}
+
+/* حركة اهتزاز عند محاولة نقل غير قانونية */
+.invalid-move {
+    animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    50% { transform: translateX(6px); }
+    75% { transform: translateX(-6px); }
+    100% { transform: translateX(0); }
+}
+
+/* تأثير عند اختيار قطعة */
+.select-pulse {
+    animation: selectPulse 0.6s infinite ease-in-out;
+}
+
+@keyframes selectPulse {
+    0% { box-shadow: 0 0 0px var(--accent-glow); }
+    50% { box-shadow: 0 0 25px var(--accent-glow); }
+    100% { box-shadow: 0 0 0px var(--accent-glow); }
+}
+
+/* تأثير عند التهديد Check */
+.check-alert {
+    animation: checkAlert 0.8s infinite ease-in-out;
+}
+
+@keyframes checkAlert {
+    0% { box-shadow: inset 0 0 0px red; }
+    50% { box-shadow: inset 0 0 25px red; }
+    100% { box-shadow: inset 0 0 0px red; }
+}
+
+/* حركة القطعة عند الترقية */
+.promotion-pop {
+    animation: promotionPop 0.4s ease-out;
+}
+
+@keyframes promotionPop {
+    0% { transform: scale(0.4); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* حركة سقوط القطعة */
+.drop-in {
+    animation: dropIn 0.35s ease-out;
+}
+
+@keyframes dropIn {
+    0% { transform: translateY(-20px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
